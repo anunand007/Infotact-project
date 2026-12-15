@@ -24,3 +24,14 @@ print(df.columns.tolist())
 
 print("\nDataset information:")
 df.info()
+# Check missing values
+
+print("\nMissing values in each column:")
+
+missing_values = df.isnull().sum()
+
+for column, count in missing_values.items():
+    print(f"{column}: {count}")
+
+print("\nTotal missing values:")
+print(missing_values.sum())
