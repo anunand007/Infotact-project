@@ -503,3 +503,82 @@ print(missing_summary)
 
 print("\nTotal columns with missing values:")
 print(len(missing_summary))
+
+# --------------------------------
+# FINANCIAL DATA QUALITY CHECK
+# --------------------------------
+
+financial_columns = [
+    "BilledCost",
+    "EffectiveCost",
+    "ContractedCost",
+    "ListCost"
+]
+
+print("\nFINANCIAL DATA QUALITY CHECK")
+print("----------------------------")
+
+for column in financial_columns:
+    negative_count = (df_clean[column] < 0).sum()
+
+    print(f"\n{column}")
+    print("Negative values:", negative_count)
+
+    if negative_count > 0:
+        print("\nNegative values by ChargeCategory:")
+        print(
+            df_clean.loc[
+                df_clean[column] < 0
+            ].groupby("ChargeCategory").size()
+        )
+# --------------------------------
+# INVESTIGATE NEGATIVE USAGE COSTS
+# --------------------------------
+
+negative_usage = df_clean[
+    (df_clean["ChargeCategory"] == "Usage") &
+    (df_clean["BilledCost"] < 0)
+]
+
+print("\nNEGATIVE USAGE RECORDS")
+print("----------------------")
+
+print("Total negative Usage records:", len(negative_usage))
+
+print("\nSample negative Usage records:")
+
+print(
+    negative_usage[
+        [
+            "ProviderName",
+            "ServiceName",
+            "ChargeDescription",
+            "BilledCost",
+            "EffectiveCost",
+            "ContractedCost",
+            "ListCost"
+        ]
+    ].head(10)
+)
+# --------------------------------
+# NEGATIVE USAGE COST ANALYSIS
+# --------------------------------
+
+print("\nNEGATIVE USAGE BY PROVIDER")
+print("--------------------------")
+
+print(negative_usage["ProviderName"].value_counts())
+
+print("\nTOP SERVICES WITH NEGATIVE USAGE COSTS")
+
+print(
+    negative_usage["ServiceName"].value_counts().head(10)
+)
+
+print("\nNEGATIVE USAGE COST SUMMARY")
+
+print(
+    negative_usage[
+        ["BilledCost", "EffectiveCost", "ContractedCost", "ListCost"]
+    ].describe()
+)

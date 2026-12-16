@@ -75,3 +75,17 @@ The processed dataset was saved and validated successfully.
 The FOCUS dataset has undergone data loading, missing-value analysis, cleaning, date conversion, text cleaning, duplicate checking and preprocessing validation.
 
 The processed dataset is ready for further exploratory data analysis and integration with the next stages of the FinOpsFlow project.
+
+## 12. Financial Data Quality Analysis
+
+- Checked negative values in BilledCost, EffectiveCost, ContractedCost and ListCost.
+- Identified negative values in all four financial columns.
+- Investigated negative Usage records.
+- Found 149 negative Usage records, all belonging to Microsoft.
+- Storage Accounts had the highest number of negative Usage records (96), followed by Azure Machine Learning (27).
+- Negative values were preserved because they may represent valid billing adjustments, credits or other billing corrections.
+- No negative financial values were automatically removed or replaced.
+
+### Conclusion
+
+Negative financial values require business-context investigation before treatment. They should be preserved until their meaning is confirmed.
