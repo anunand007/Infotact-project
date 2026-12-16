@@ -466,3 +466,40 @@ df_clean.to_csv(output_file, index=False)
 print("\nProcessed dataset saved successfully!")
 print("Saved file:", output_file)
 print("Saved dataset shape:", pd.read_csv(output_file).shape)
+# --------------------------------
+# PREPROCESSING VALIDATION
+# --------------------------------
+
+# Load the saved cleaned dataset
+df_check = pd.read_csv(output_file)
+
+print("\nPREPROCESSING VALIDATION")
+print("------------------------")
+
+# Check dataset shape
+print("Dataset shape:", df_check.shape)
+
+# Check duplicate rows
+print("Duplicate rows:", df_check.duplicated().sum())
+
+# Check duplicate IDs
+print("Duplicate IDs:", df_check["Id"].duplicated().sum())
+
+# Check whether ChargeClass was removed
+print("ChargeClass present:", "ChargeClass" in df_check.columns)
+
+# Check missing values
+print("Total missing values:", df_check.isnull().sum().sum())
+# Missing value validation
+print("\nMISSING VALUE VALIDATION")
+print("------------------------")
+
+missing_summary = df_check.isnull().sum()
+
+missing_summary = missing_summary[missing_summary > 0]
+
+print("Columns with missing values:")
+print(missing_summary)
+
+print("\nTotal columns with missing values:")
+print(len(missing_summary))
