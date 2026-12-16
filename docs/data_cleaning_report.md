@@ -1,0 +1,77 @@
+# Data Loading, Cleaning and Preprocessing Report
+
+## 1. Project Information
+Project Name: FinOpsFlow – Cloud Cost Intelligence and Unit Economics Engine
+
+Dataset: FOCUS Sample Dataset
+
+Original Dataset Size: 10,000 rows and 44 columns
+
+## 2. Data Loading
+
+- Loaded the FOCUS dataset using Pandas.
+- Checked dataset shape, column names and data types.
+- Examined the first few records.
+
+## 3. Missing Value Analysis
+
+- Identified missing values in all columns.
+- Calculated missing value percentages.
+- Removed ChargeClass because it contained 100% missing values.
+- Retained other high-missing-value columns because they may contain useful billing information.
+
+## 4. Missing Value Treatment
+
+- Filled selected categorical columns with "Unknown".
+- Created missing-value indicator columns for numerical fields.
+- Preserved remaining numerical missing values instead of blindly replacing them with zero or mean values.
+
+## 5. Duplicate Check
+
+- Checked for duplicate rows.
+- Checked for duplicate billing record IDs.
+- No duplicate rows were identified.
+
+## 6. Date Preprocessing
+
+- Converted billing and charge period columns into datetime format.
+- Checked for missing dates.
+- Validated billing and charge period consistency.
+- No invalid date periods were identified.
+
+## 7. Text Cleaning
+
+- Removed leading and trailing whitespace from text columns.
+- Verified that no unwanted leading or trailing spaces remained.
+
+## 8. Categorical Data Analysis
+
+- Examined unique values in important categorical columns.
+- Reviewed provider names, publisher names, service categories and charge categories.
+- Preserved valid provider-specific service names and category labels.
+
+## 9. Final Dataset Validation
+Original dataset shape: 10,000 rows × 44 columns
+
+Cleaned dataset shape: 10,000 rows × 49 columns
+
+Duplicate rows: 0
+
+Duplicate IDs: 0
+
+ChargeClass removed: Yes
+
+Columns containing missing values: 20
+
+Total remaining missing values: 63,320
+
+## 10. Output
+Processed dataset:
+data/processed/focus_cleaned_intermediate.csv
+
+The processed dataset was saved and validated successfully.
+
+## 11. Conclusion
+The FOCUS dataset has undergone data loading, missing-value analysis, cleaning, date conversion, text cleaning, duplicate checking and preprocessing validation.
+
+The processed dataset is ready for further exploratory data analysis and integration with the next stages of the FinOpsFlow project.
