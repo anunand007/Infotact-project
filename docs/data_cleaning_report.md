@@ -89,3 +89,25 @@ The processed dataset is ready for further exploratory data analysis and integra
 ### Conclusion
 
 Negative financial values require business-context investigation before treatment. They should be preserved until their meaning is confirmed.
+
+## 13. Zero-Cost Financial Analysis
+
+Zero-cost records were investigated using the `BilledCost` column.
+
+**Findings:**
+- Total zero-cost records: 3,189 (31.89% of the dataset).
+- Usage records: 3,185.
+- Tax records: 4.
+
+**Zero-cost records by provider:**
+- AWS: 3,159.
+- Microsoft: 16.
+- Oracle: 14.
+
+**Interpretation:**
+
+Most zero-cost records belong to AWS and are classified as Usage. These records may represent free-tier usage, promotional credits, or other billing scenarios.
+
+**Treatment:**
+
+Zero-cost records were retained. No records were deleted or modified because zero-cost billing entries may be valid.

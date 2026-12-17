@@ -582,3 +582,19 @@ print(
         ["BilledCost", "EffectiveCost", "ContractedCost", "ListCost"]
     ].describe()
 )
+# --------------------------------
+# ZERO COST ANALYSIS
+# --------------------------------
+
+zero_cost = df_clean[df_clean["BilledCost"] == 0]
+
+print("\nZERO COST ANALYSIS")
+print("------------------")
+
+print("Total zero-cost records:", len(zero_cost))
+
+print("\nZero-cost records by ChargeCategory:")
+print(zero_cost["ChargeCategory"].value_counts())
+
+print("\nZero-cost records by ProviderName:")
+print(zero_cost["ProviderName"].value_counts())
