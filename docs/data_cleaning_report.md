@@ -111,3 +111,30 @@ Most zero-cost records belong to AWS and are classified as Usage. These records 
 **Treatment:**
 
 Zero-cost records were retained. No records were deleted or modified because zero-cost billing entries may be valid.
+
+## 14. Final Preprocessing Validation
+
+The saved cleaned dataset was checked to confirm that preprocessing was completed successfully.
+
+**Dataset details:**
+- Total records: 10,000
+- Total columns: 49
+- Duplicate rows: 0
+- Total remaining missing values: 63,320
+
+**ResourceId validation:**
+- Unique ResourceIds: 6,252
+- Missing ResourceIds: 868
+- Repeated ResourceIds were retained because multiple billing records may belong to the same resource.
+
+**Date validation:**
+- BillingPeriodStart: 0 missing values
+- BillingPeriodEnd: 0 missing values
+- ChargePeriodStart: 0 missing values
+- ChargePeriodEnd: 0 missing values
+
+**Conclusion:**
+
+The cleaned dataset was saved and successfully reloaded for validation. No duplicate rows were found. Remaining missing values and repeated ResourceIds were preserved where they may have valid business meaning.
+
+The processed dataset is ready for the next stages of the FinOpsFlow project, subject to team integration and review.
