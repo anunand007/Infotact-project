@@ -100,9 +100,9 @@ if indicator_cols:
     print("\nMissingness indicator totals:")
     print(df[indicator_cols].sum().to_string())
 
-# ---------------------------------------------------------------------------
+
 # 3. Financial Cost Distribution & Anomalies
-# ---------------------------------------------------------------------------
+
 print("\n" + "=" * 70)
 print("3. FINANCIAL SUMMARY (USD)")
 print("=" * 70)
