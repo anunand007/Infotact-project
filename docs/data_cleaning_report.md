@@ -29,8 +29,10 @@ Original Dataset Size: 10,000 rows and 44 columns
 ## 5. Duplicate Check
 
 - Checked for duplicate rows.
-- Checked for duplicate billing record IDs.
+- Checked ResourceId values for repetition.
 - No duplicate rows were identified.
+- Repeated ResourceIds were retained because multiple billing records may belong to the same resource. 
+
 
 ## 6. Date Preprocessing
 
@@ -56,8 +58,6 @@ Original dataset shape: 10,000 rows × 44 columns
 Cleaned dataset shape: 10,000 rows × 49 columns
 
 Duplicate rows: 0
-
-Duplicate IDs: 0
 
 ChargeClass removed: Yes
 
