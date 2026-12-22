@@ -148,3 +148,18 @@ The processed dataset is ready for the next stages of the FinOpsFlow project, su
 - The data preprocessing documentation and usage guide are available in the project repository.
 
 The dataset handover was completed successfully.
+
+## 16. Preprocessing Pipeline Reproducibility Check
+
+- Re-executed the data-cleaning script using `python src/data_cleaning.py`.
+- Confirmed that the preprocessing pipeline executed successfully without errors.
+- Verified that the zero-cost analysis produced the expected results.
+- Confirmed 3,189 zero-cost records:
+  - Usage: 3,185
+  - Tax: 4
+- Provider-level results:
+  - AWS: 3,159
+  - Microsoft: 16
+  - Oracle: 14
+
+The successful execution confirms that the preprocessing script can reproduce the previously validated analysis results.
