@@ -163,3 +163,36 @@ The dataset handover was completed successfully.
   - Oracle: 14
 
 The successful execution confirms that the preprocessing script can reproduce the previously validated analysis results.
+
+## 17. Post-EDA Data Consistency Validation
+
+### Objective
+
+To verify the consistency of the cleaned dataset against the billing cost distribution results obtained during Exploratory Data Analysis (EDA).
+
+### Validation Method
+
+An independent Python validation script (`src/validate_eda_consistency.py`) was developed to compare the actual billing cost record counts with the expected EDA results.
+
+### Validation Results
+
+| Category | Expected | Actual | Status |
+|----------|----------|--------|--------|
+| Negative BilledCost | 193 | 193 | PASS |
+| Zero BilledCost | 3,189 | 3,189 | PASS |
+| Positive BilledCost | 6,618 | 6,618 | PASS |
+| Total Records | 10,000 | 10,000 | PASS |
+| Missing BilledCost | 0 | 0 | PASS |
+
+### Findings
+
+- All billing cost category counts matched the EDA results.
+- No missing values were identified in the BilledCost column.
+- Negative and zero-cost records remained consistent with previous preprocessing findings.
+- No additional preprocessing modifications were required for the validated billing cost categories.
+
+### Conclusion
+
+The cleaned dataset passed the post-EDA billing cost consistency checks. The validated results support subsequent anomaly detection, forecasting and dashboard integration.
+
+The validation script can be rerun to detect changes in the expected billing cost distribution for the current sample dataset.
