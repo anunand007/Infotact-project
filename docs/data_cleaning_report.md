@@ -196,3 +196,64 @@ An independent Python validation script (`src/validate_eda_consistency.py`) was 
 The cleaned dataset passed the post-EDA billing cost consistency checks. The validated results support subsequent anomaly detection, forecasting and dashboard integration.
 
 The validation script can be rerun to detect changes in the expected billing cost distribution for the current sample dataset.
+
+## 18. Time-Series Data Readiness Validation
+
+### Objective
+
+To evaluate the temporal completeness and financial aggregation consistency of the cleaned dataset before anomaly detection and forecasting.
+
+### Validation Method
+
+A dedicated Python script (`src/validate_time_series.py`) was developed to validate date coverage, identify missing calendar dates, aggregate daily billing costs and verify financial consistency.
+
+The `ChargePeriodStart` column was used as the primary time reference.
+
+### Date Coverage Validation
+
+| Parameter | Result |
+|-----------|--------|
+| Total Records | 10,000 |
+| Start Date | 2024-09-01 |
+| End Date | 2024-09-30 |
+| Unique Calendar Days | 30 |
+| Expected Calendar Days | 30 |
+| Missing Calendar Days | 0 |
+| Missing or Invalid Dates | 0 |
+
+### Daily Cost Aggregation Validation
+
+| Parameter | Result |
+|-----------|--------|
+| Original Total Billed Cost | USD 151.430091 |
+| Aggregated Total Billed Cost | USD 151.430091 |
+| Total Aggregated Records | 10,000 |
+| Missing Billing Costs | 0 |
+| Minimum Records per Day | 249 |
+| Maximum Records per Day | 447 |
+| Average Records per Day | 333.33 |
+| Aggregation Consistency | PASS |
+
+### Key Findings
+
+- All 30 calendar days were represented in the dataset.
+- No missing or invalid charge period start dates were detected.
+- Daily aggregation preserved the original financial total within floating-point precision tolerance.
+- All 10,000 billing records were accounted for during aggregation.
+- Six days recorded negative net billing costs.
+- The highest daily billed cost was approximately USD 25.76 on September 18, 2024.
+- The lowest daily billed cost was approximately USD -24.36 on September 27, 2024.
+- Negative billing values were retained for further business-level investigation.
+
+### Limitations
+
+- The dataset contains only one month of historical billing data.
+- Long-term forecasting and monthly seasonal pattern analysis are limited by the available historical coverage.
+- Complete calendar-day coverage does not guarantee complete hourly coverage.
+- Extreme daily billing values require further investigation before being classified as anomalies.
+
+### Conclusion
+
+The cleaned dataset passed the calendar coverage and daily financial aggregation consistency checks. It is suitable for preliminary time-series analysis, anomaly detection and exploratory short-term forecasting, subject to the identified limitations.
+
+No additional preprocessing corrections were required based on these validation results.
