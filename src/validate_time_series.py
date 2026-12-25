@@ -106,3 +106,77 @@ print("Maximum records per day:",
 
 print("Average records per day:",
       daily_summary["RecordCount"].mean())
+
+# --------------------------------
+# HOURLY DATA COVERAGE VALIDATION
+# --------------------------------
+
+print("\nHOURLY DATA COVERAGE VALIDATION")
+print("--------------------------------")
+
+# Extract hourly timestamps
+df["Hour"] = df["ChargePeriodStart"].dt.floor("h")
+
+# Generate expected hourly intervals
+expected_hours = pd.date_range(
+    start=df["Hour"].min(),
+    end=df["Hour"].max(),
+    freq="h"
+)
+
+# Identify missing hourly intervals
+available_hours = df["Hour"].dropna().unique()
+
+missing_hours = expected_hours.difference(
+    available_hours
+)
+
+# Calculate hourly coverage
+coverage = (
+    len(available_hours) / len(expected_hours)
+) * 100
+
+print("Expected hourly intervals:", len(expected_hours))
+print("Available hourly intervals:", len(available_hours))
+print("Missing hourly intervals:", len(missing_hours))
+print("Hourly coverage percentage:", round(coverage, 2))
+
+if len(missing_hours) > 0:
+    print("\nFirst 10 missing hourly intervals:")
+    print(missing_hours[:10])
+else:
+    print("\nNo missing hourly intervals found.")
+
+# Hourly billing aggregation
+hourly_summary = df.groupby("Hour").agg(
+    TotalBilledCost=("BilledCost", "sum"),
+    RecordCount=("BilledCost", "size")
+)
+
+print("\nHOURLY BILLING SUMMARY")
+print("----------------------")
+
+print("Minimum records per observed hour:",
+      hourly_summary["RecordCount"].min())
+
+print("Maximum records per observed hour:",
+      hourly_summary["RecordCount"].max())
+
+print("Average records per observed hour:",
+      hourly_summary["RecordCount"].mean())
+
+# Validate hourly aggregation
+hourly_total = hourly_summary["TotalBilledCost"].sum()
+
+print("\nOriginal billed cost:", original_total)
+print("Hourly aggregated cost:", hourly_total)
+
+if (
+    np.isclose(original_total, hourly_total,
+               rtol=1e-10, atol=1e-8)
+    and hourly_summary["RecordCount"].sum() == len(df)
+    and df["BilledCost"].isna().sum() == 0
+):
+    print("PASS: Hourly aggregation is consistent.")
+else:
+    print("FAIL: Hourly aggregation discrepancy.")

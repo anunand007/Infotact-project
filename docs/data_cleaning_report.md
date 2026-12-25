@@ -257,3 +257,63 @@ The `ChargePeriodStart` column was used as the primary time reference.
 The cleaned dataset passed the calendar coverage and daily financial aggregation consistency checks. It is suitable for preliminary time-series analysis, anomaly detection and exploratory short-term forecasting, subject to the identified limitations.
 
 No additional preprocessing corrections were required based on these validation results.
+
+## 19. Hourly Data Coverage and Aggregation Validation
+
+### Objective
+
+To evaluate the hourly temporal coverage and financial aggregation consistency of the cleaned cloud billing dataset for anomaly detection and short-term forecasting.
+
+### Validation Method
+
+The existing `src/validate_time_series.py` script was extended to perform hourly interval validation and billing cost aggregation.
+
+The `ChargePeriodStart` column was converted into hourly timestamps using the pandas datetime floor operation. Expected hourly intervals were generated and compared against observed hourly intervals to identify potential gaps.
+
+### Hourly Coverage Results
+
+| Parameter | Result |
+|-----------|--------|
+| Total Records | 10,000 |
+| Expected Hourly Intervals | 720 |
+| Available Hourly Intervals | 720 |
+| Missing Hourly Intervals | 0 |
+| Hourly Coverage | 100% |
+| Minimum Records per Hour | 2 |
+| Maximum Records per Hour | 51 |
+| Average Records per Hour | 13.89 |
+
+### Financial Aggregation Validation
+
+| Parameter | Result |
+|-----------|--------|
+| Original Total Billed Cost | USD 151.430091 |
+| Hourly Aggregated Billed Cost | USD 151.430091 |
+| Financial Consistency | PASS |
+| Record Count Consistency | PASS |
+
+### Key Findings
+
+- All 720 expected hourly intervals were represented in the dataset.
+- No missing hourly intervals were detected.
+- Each observed hour contained between 2 and 51 billing records.
+- Hourly aggregation preserved the original total billed cost.
+- All 10,000 billing records were accounted for during aggregation.
+- No additional preprocessing corrections were required based on these checks.
+
+### Implications for Anomaly Detection and Forecasting
+
+- Hourly aggregation provides 720 time-series observations compared with 30 daily observations.
+- Continuous hourly coverage supports exploratory time-series modelling and anomaly detection.
+- Hourly analysis may help identify short-term spending fluctuations that are less visible in daily aggregation.
+
+### Limitations
+
+- Historical coverage remains limited to one month.
+- Complete hourly coverage does not guarantee complete transaction-level data.
+- Overall hourly coverage does not establish continuous coverage for individual providers, services or resources.
+- Forecasting accuracy must be evaluated independently using appropriate time-series validation methods.
+
+### Conclusion
+
+The cleaned dataset successfully passed hourly temporal coverage and financial aggregation consistency checks. The dataset supports further hourly anomaly detection and exploratory short-term forecasting, subject to the identified limitations.
