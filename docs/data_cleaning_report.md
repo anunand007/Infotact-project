@@ -317,3 +317,62 @@ The `ChargePeriodStart` column was converted into hourly timestamps using the pa
 ### Conclusion
 
 The cleaned dataset successfully passed hourly temporal coverage and financial aggregation consistency checks. The dataset supports further hourly anomaly detection and exploratory short-term forecasting, subject to the identified limitations.
+## 20. Provider-wise Temporal Coverage and Financial Validation
+
+### Objective
+
+To evaluate provider-specific temporal coverage and verify
+financial consistency after provider-level aggregation.
+
+### Provider-wise Coverage Results
+
+| Parameter | AWS | Microsoft | Oracle |
+|-----------|-----|-----------|--------|
+| Total Records | 9441 | 491 | 68 |
+| Available Days | 30 | 19 | 21 |
+| Missing Days | 0 | 11 | 9 |
+| Daily Coverage | 100% | 63.33% | 70% |
+| Available Hours | 720 | 19 | 49 |
+| Missing Hours | 0 | 701 | 671 |
+| Hourly Coverage | 100% | 2.64% | 6.81% |
+
+### Financial Aggregation Validation
+
+- Original Billed Cost: USD 151.430091
+- Aggregated Billed Cost: USD 151.430091
+- Total Aggregated Records: 10000
+- Missing Billing Costs: 0
+- Financial Consistency: PASS
+- Record Count Consistency: PASS
+
+### Key Findings
+
+- AWS demonstrated complete daily and hourly coverage.
+- Microsoft and Oracle exhibited sparse temporal coverage.
+- Provider aggregation preserved financial totals.
+- All billing records were accounted for.
+- No missing BilledCost values were identified.
+
+### Recommendations
+
+- Consider AWS for exploratory hourly forecasting.
+- Investigate provider-specific billing frequencies.
+- Avoid automatically replacing missing intervals with zero.
+- Consider limited historical data during model development.
+
+### Limitations
+
+- Only one month of historical data is available.
+- Complete temporal coverage does not guarantee transaction completeness.
+
+### Validation Script
+
+src/validate_provider_coverage.py
+
+### Conclusion
+
+Provider-wise temporal coverage and financial aggregation
+validation were completed successfully. Financial consistency
+was maintained, and provider-specific temporal limitations
+were identified for downstream analytical tasks.
+
