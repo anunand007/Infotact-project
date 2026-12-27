@@ -376,3 +376,80 @@ validation were completed successfully. Financial consistency
 was maintained, and provider-specific temporal limitations
 were identified for downstream analytical tasks.
 
+
+## 21. Service-wise Data Quality and Financial Validation
+
+### Objective
+
+To evaluate service-level data quality, record distribution,
+billing cost classification and financial aggregation consistency.
+
+### Service Distribution
+
+| Provider | Number of Services |
+|----------|-------------------|
+| AWS | 37 |
+| Microsoft | 18 |
+| Oracle | 8 |
+| Total | 63 |
+
+### Data Quality Validation
+
+- Total records: 10000
+- Total columns: 49
+- Missing service names: 0
+- Missing values across eight selected financial and quantity columns: 193
+- Service-level record count consistency: PASS
+- Missing value count consistency: PASS
+
+### Billing Cost Classification
+
+| Cost Category | Records | Percentage |
+|---------------|---------|------------|
+| Negative | 193 | 1.93% |
+| Zero | 3189 | 31.89% |
+| Positive | 6618 | 66.18% |
+| Missing | 0 | 0% |
+
+Billing cost classification consistency: PASS
+
+### Financial Aggregation Validation
+
+- Original billed cost: USD 151.430091
+- Service aggregated billed cost: USD 151.430091
+- Total aggregated records: 10000
+- Financial consistency: PASS
+
+### Key Findings
+
+- All records contain non-missing service names.
+- Grouping by provider and service preserved all records.
+- Missing value counts remained consistent after grouping.
+- Negative and zero-cost transactions were retained.
+- Service-level aggregation preserved the original financial total.
+
+### Recommendations
+
+- Use provider and service names together during aggregation.
+- Consider service-level missing values during model development.
+- Do not automatically classify negative or zero costs as anomalies.
+- Consider service-level cost distributions during dashboard development.
+
+### Limitations
+
+- Missing value analysis covers eight selected columns.
+- Missing value counts represent cells rather than unique records.
+- Financial aggregation consistency does not independently verify
+  the accuracy of individual billing transactions.
+
+### Validation Script
+
+src/validate_service_quality.py
+
+### Conclusion
+
+Service-wise data quality and financial aggregation validation
+were completed successfully. All 10000 billing records were
+preserved, and financial consistency was maintained without
+unnecessary modification of the original data.
+
