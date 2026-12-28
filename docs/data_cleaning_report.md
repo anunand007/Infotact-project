@@ -453,3 +453,85 @@ were completed successfully. All 10000 billing records were
 preserved, and financial consistency was maintained without
 unnecessary modification of the original data.
 
+
+## 22. Missing-Value Indicator Integrity Validation
+
+### Objective
+
+To verify the validity, accuracy and consistency of the six
+missing-value indicator columns created during preprocessing.
+
+### Indicator Validation Results
+
+| Original Column | Actual Missing | Flagged Missing | Mismatches |
+|-----------------|----------------|-----------------|------------|
+| ConsumedQuantity | 36 | 36 | 0 |
+| ContractedCost | 68 | 68 | 0 |
+| ContractedUnitPrice | 72 | 72 | 0 |
+| ListCost | 1 | 1 | 0 |
+| ListUnitPrice | 12 | 12 | 0 |
+| PricingQuantity | 4 | 4 | 0 |
+| Total | 193 | 193 | 0 |
+
+### Binary Indicator Validation
+
+- Total indicator columns: 6
+- Indicator data type: int64
+- Valid indicator values: 0 and 1
+- Invalid indicator values: 0
+- Missing indicator values: 0
+- Total indicator cells validated: 60000
+- Binary indicator validation: PASS
+
+### Row-Level Consistency
+
+- Total mismatches: 0
+- Indicator consistency: 100%
+- Row-level consistency validation: PASS
+
+### Missing Count Reconciliation
+
+- Total actual missing values: 193
+- Total flagged missing values: 193
+- Records with missing values: 106
+- Records without missing values: 9894
+- Affected records percentage: 1.06%
+- Unaffected records percentage: 98.94%
+- Missing count reconciliation: PASS
+
+### Key Findings
+
+- All six indicators contain valid binary values.
+- Every indicator correctly identifies the corresponding
+  missing value in the cleaned dataset.
+- Missing-value counts match the indicator totals.
+- Some records contain multiple missing financial or
+  quantity values.
+- No indicator corrections were required.
+
+### Recommendations
+
+- Retain missing-value indicators for downstream analysis.
+- Consider missing-value patterns during feature selection.
+- Avoid unnecessary replacement of missing financial values.
+- Preserve the distinction between missing and zero values.
+
+### Limitations
+
+- Validation covers only the six selected indicator columns.
+- Unaffected records may contain missing values in other columns.
+- Validation establishes internal consistency of the cleaned
+  dataset rather than independent comparison with the raw dataset.
+
+### Validation Script
+
+src/validate_missing_indicators.py
+
+### Conclusion
+
+All missing-value indicators successfully passed binary,
+row-level consistency and missing count reconciliation checks.
+The indicators reliably represent missing values in their
+corresponding cleaned dataset columns and can support
+subsequent analytical tasks.
+
