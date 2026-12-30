@@ -317,6 +317,72 @@ The `ChargePeriodStart` column was converted into hourly timestamps using the pa
 ### Conclusion
 
 The cleaned dataset successfully passed hourly temporal coverage and financial aggregation consistency checks. The dataset supports further hourly anomaly detection and exploratory short-term forecasting, subject to the identified limitations.
+
+## 20. Provider-wise Temporal Coverage and Financial Validation
+
+### Objective
+
+To evaluate the temporal coverage, data availability and financial aggregation consistency of individual cloud providers before anomaly detection and forecasting.
+
+### Validation Method
+
+A dedicated Python script (`src/validate_provider_coverage.py`) was developed to analyse provider-specific daily and hourly data coverage.
+
+The `ChargePeriodStart` column was used to extract calendar dates and hourly timestamps. Each provider's observed intervals were compared against the complete observation period of 30 days and 720 hours.
+
+### Provider-wise Temporal Coverage
+
+| Parameter | AWS | Microsoft | Oracle |
+|-----------|-----|-----------|--------|
+| Total Records | 9,441 | 491 | 68 |
+| Available Days | 30 | 19 | 21 |
+| Missing Days | 0 | 11 | 9 |
+| Daily Coverage | 100% | 63.33% | 70% |
+| Available Hours | 720 | 19 | 49 |
+| Missing Hours | 0 | 701 | 671 |
+| Hourly Coverage | 100% | 2.64% | 6.81% |
+
+### Financial Aggregation Validation
+
+| Parameter | Result |
+|-----------|--------|
+| Original Total Billed Cost | USD 151.430091 |
+| Provider Aggregated Billed Cost | USD 151.430091 |
+| Total Aggregated Records | 10,000 |
+| Missing Billing Costs | 0 |
+| Financial Consistency | PASS |
+| Record Count Consistency | PASS |
+
+### Key Findings
+
+- AWS demonstrated complete daily and hourly temporal coverage.
+- Microsoft recorded 19 distinct hourly intervals across 19 calendar days.
+- Oracle recorded 49 distinct hourly intervals across 21 calendar days.
+- Microsoft and Oracle exhibited sparse temporal coverage compared with AWS.
+- Provider-wise financial aggregation preserved the original total billed cost within floating-point precision tolerance.
+- All 10,000 billing records were accounted for during aggregation.
+- No missing BilledCost values were identified.
+
+### Implications for Anomaly Detection and Forecasting
+
+- AWS provides the strongest temporal coverage for exploratory hourly forecasting and anomaly detection.
+- Microsoft and Oracle require additional consideration due to limited hourly observations.
+- Provider-specific billing frequencies and timestamp patterns should be investigated before developing individual forecasting models.
+- Missing temporal intervals should not automatically be interpreted as zero expenditure or data corruption.
+
+### Limitations
+
+- The dataset represents only one month of historical billing information.
+- Complete interval coverage does not guarantee complete transaction-level data.
+- Differences in provider-specific billing practices or dataset sampling may influence temporal coverage.
+- Financial aggregation consistency does not independently establish the accuracy of individual billing transactions.
+
+### Conclusion
+
+Provider-wise temporal coverage and financial aggregation validation were completed successfully. Financial integrity was preserved during aggregation, while meaningful differences in temporal availability were identified across providers.
+
+The original billing records were retained without unnecessary imputation or deletion. These findings provide guidance for subsequent provider-level anomaly detection and forecasting.
+
 ## 20. Provider-wise Temporal Coverage and Financial Validation
 
 ### Objective
@@ -349,7 +415,7 @@ financial consistency after provider-level aggregation.
 
 - AWS demonstrated complete daily and hourly coverage.
 - Microsoft and Oracle exhibited sparse temporal coverage.
-- Provider aggregation preserved financial totals.
+- Provider-wise aggregation preserved financial totals.
 - All billing records were accounted for.
 - No missing BilledCost values were identified.
 
@@ -375,220 +441,63 @@ Provider-wise temporal coverage and financial aggregation
 validation were completed successfully. Financial consistency
 was maintained, and provider-specific temporal limitations
 were identified for downstream analytical tasks.
-
-
-## 21. Service-wise Data Quality and Financial Validation
+## 24. Dataset Schema Validation
 
 ### Objective
+Validate the structure and data types of the cleaned
+dataset to ensure compatibility with downstream analysis.
 
-To evaluate service-level data quality, record distribution,
-billing cost classification and financial aggregation consistency.
+### Dataset Structure Validation
+- Expected rows: 10,000
+- Actual rows: 10,000
+- Expected columns: 49
+- Actual columns: 49
+- Duplicate column names: 0
+- Validation status: PASS
 
-### Service Distribution
+### Required Column Validation
+- Expected required columns: 18
+- Available required columns: 18
+- Missing required columns: 0
+- ChargeClass column correctly excluded.
+- Validation status: PASS
 
-| Provider | Number of Services |
-|----------|-------------------|
-| AWS | 37 |
-| Microsoft | 18 |
-| Oracle | 8 |
-| Total | 63 |
+### Numerical Data Type Validation
+Eight selected financial and quantity columns were checked.
+- Expected numerical columns: 8
+- Valid numerical columns: 8
+- Invalid numerical columns: 0
+- Validation status: PASS
 
-### Data Quality Validation
+### Date Column Validation
+The following date columns were validated:
+- BillingPeriodStart
+- BillingPeriodEnd
+- ChargePeriodStart
+- ChargePeriodEnd
 
-- Total records: 10000
-- Total columns: 49
-- Missing service names: 0
-- Missing values across eight selected financial and quantity columns: 193
-- Service-level record count consistency: PASS
-- Missing value count consistency: PASS
+All four columns were successfully converted to datetime.
+No missing or invalid dates were detected.
+Validation status: PASS
 
-### Billing Cost Classification
-
-| Cost Category | Records | Percentage |
-|---------------|---------|------------|
-| Negative | 193 | 1.93% |
-| Zero | 3189 | 31.89% |
-| Positive | 6618 | 66.18% |
-| Missing | 0 | 0% |
-
-Billing cost classification consistency: PASS
-
-### Financial Aggregation Validation
-
-- Original billed cost: USD 151.430091
-- Service aggregated billed cost: USD 151.430091
-- Total aggregated records: 10000
-- Financial consistency: PASS
-
-### Key Findings
-
-- All records contain non-missing service names.
-- Grouping by provider and service preserved all records.
-- Missing value counts remained consistent after grouping.
-- Negative and zero-cost transactions were retained.
-- Service-level aggregation preserved the original financial total.
-
-### Recommendations
-
-- Use provider and service names together during aggregation.
-- Consider service-level missing values during model development.
-- Do not automatically classify negative or zero costs as anomalies.
-- Consider service-level cost distributions during dashboard development.
-
-### Limitations
-
-- Missing value analysis covers eight selected columns.
-- Missing value counts represent cells rather than unique records.
-- Financial aggregation consistency does not independently verify
-  the accuracy of individual billing transactions.
-
-### Validation Script
-
-src/validate_service_quality.py
-
-### Conclusion
-
-Service-wise data quality and financial aggregation validation
-were completed successfully. All 10000 billing records were
-preserved, and financial consistency was maintained without
-unnecessary modification of the original data.
-
-
-## 22. Missing-Value Indicator Integrity Validation
-
-### Objective
-
-To verify the validity, accuracy and consistency of the six
-missing-value indicator columns created during preprocessing.
-
-### Indicator Validation Results
-
-| Original Column | Actual Missing | Flagged Missing | Mismatches |
-|-----------------|----------------|-----------------|------------|
-| ConsumedQuantity | 36 | 36 | 0 |
-| ContractedCost | 68 | 68 | 0 |
-| ContractedUnitPrice | 72 | 72 | 0 |
-| ListCost | 1 | 1 | 0 |
-| ListUnitPrice | 12 | 12 | 0 |
-| PricingQuantity | 4 | 4 | 0 |
-| Total | 193 | 193 | 0 |
-
-### Binary Indicator Validation
-
-- Total indicator columns: 6
-- Indicator data type: int64
-- Valid indicator values: 0 and 1
-- Invalid indicator values: 0
-- Missing indicator values: 0
-- Total indicator cells validated: 60000
-- Binary indicator validation: PASS
-
-### Row-Level Consistency
-
-- Total mismatches: 0
-- Indicator consistency: 100%
-- Row-level consistency validation: PASS
-
-### Missing Count Reconciliation
-
-- Total actual missing values: 193
-- Total flagged missing values: 193
-- Records with missing values: 106
-- Records without missing values: 9894
-- Affected records percentage: 1.06%
-- Unaffected records percentage: 98.94%
-- Missing count reconciliation: PASS
-
-### Key Findings
-
-- All six indicators contain valid binary values.
-- Every indicator correctly identifies the corresponding
-  missing value in the cleaned dataset.
-- Missing-value counts match the indicator totals.
-- Some records contain multiple missing financial or
-  quantity values.
-- No indicator corrections were required.
-
-### Recommendations
-
-- Retain missing-value indicators for downstream analysis.
-- Consider missing-value patterns during feature selection.
-- Avoid unnecessary replacement of missing financial values.
-- Preserve the distinction between missing and zero values.
-
-### Limitations
-
-- Validation covers only the six selected indicator columns.
-- Unaffected records may contain missing values in other columns.
-- Validation establishes internal consistency of the cleaned
-  dataset rather than independent comparison with the raw dataset.
-
-### Validation Script
-
-src/validate_missing_indicators.py
-
-### Conclusion
-
-All missing-value indicators successfully passed binary,
-row-level consistency and missing count reconciliation checks.
-The indicators reliably represent missing values in their
-corresponding cleaned dataset columns and can support
-subsequent analytical tasks.
-
-
-## 23. Financial Data Consistency Validation
-
-### Objective
-Validate financial data quality and verify that preprocessing
-preserved the original financial values.
-
-### Financial Column Validation
-Six financial columns were evaluated:
-- BilledCost
-- EffectiveCost
-- ContractedCost
-- ListCost
-- ContractedUnitPrice
-- ListUnitPrice
-
-All six columns have float64 data types.
-A total of 153 missing financial cells were identified.
-No infinite financial values were detected.
-Missing values were preserved rather than replaced.
-
-### Billing Currency Validation
-- Total records: 10,000
-- Billing currency: USD
-- Unique currencies: 1
-- Missing currency values: 0
-
-No currency conversion was required.
-
-### Financial Cost Comparison
-BilledCost and EffectiveCost were compared:
-- Matching records: 3,700 (37%)
-- Different records: 6,300 (63%)
-- Total net difference: 50.06820153443 USD
-
-These differences were retained because differences between
-billing and effective costs are not necessarily data errors.
-
-### Raw vs Cleaned Financial Reconciliation
-- Financial columns compared: 6
-- Financial cells compared: 60,000
-- Total mismatches: 0
-- Numerical tolerance: 1e-9
-- Missing values included in comparison: Yes
-
-The comparison assumes that the original row order
-was preserved during preprocessing.
+### Missing Indicator Schema Validation
+- Expected indicator columns: 6
+- Valid indicator columns: 6
+- Invalid indicator columns: 0
+- All indicators have integer data types.
+- All indicators contain only binary values (0 and 1).
+- No missing indicator values were detected.
+- Validation status: PASS
 
 ### Final Conclusion
-Financial consistency validation passed.
-The six selected financial columns retain their original
-values within the specified numerical tolerance.
-The results support downstream financial analysis,
+Dataset schema validation passed successfully.
+The cleaned dataset satisfies the selected structural
+and data type requirements for downstream analysis,
 anomaly detection, forecasting and dashboard development.
 
-Validation script: src/validate_financial_consistency.py
+The validation is specific to the current sample dataset
+and does not certify full FOCUS specification compliance.
+No original dataset values were modified.
+
+Validation script: src/validate_dataset_schema.py
 
