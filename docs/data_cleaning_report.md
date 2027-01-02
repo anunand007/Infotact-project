@@ -501,3 +501,58 @@ No original dataset values were modified.
 
 Validation script: src/validate_dataset_schema.py
 
+
+## 25. Dashboard Data Readiness Validation
+
+### Objective
+Validate the cleaned dataset for dashboard KPI cards,
+cost breakdowns, filters and daily trend visualizations.
+
+### Dashboard Column Validation
+- Required dashboard columns: 9
+- Available dashboard columns: 9
+- Missing required columns: 0
+- Validation status: PASS
+
+### Dashboard Summary Metrics
+- Total billing records: 10,000
+- Total billed cost: 151.43009124197 USD
+- Total effective cost: 101.36188970754 USD
+- Unique cloud providers: 3
+- Unique services: 63
+- Non-missing service categories: 15
+
+### Dashboard Aggregation Validation
+The following grouping dimensions were validated:
+- ProviderName: 3 groups
+- ServiceName: 63 groups
+- ServiceCategory: 16 groups
+- RegionName: 53 groups
+- ChargeCategory: 4 groups
+
+All five aggregations preserved the total billed cost.
+Missing grouping values were included using dropna=False.
+ServiceCategory contained one missing record.
+
+### Daily Trend Reconciliation
+- Total observed days: 30
+- Total aggregated records: 10,000
+- Billed cost reconciliation: PASS
+- Effective cost reconciliation: PASS
+- Record count reconciliation: PASS
+
+### Data Quality Observation
+The current dataset reports zero missing RegionName values,
+whereas earlier preprocessing results recorded 40.
+This discrepancy requires further investigation.
+
+### Final Conclusion
+Dashboard data readiness validation passed.
+The cleaned dataset supports the tested KPI calculations,
+cost aggregations and daily trend visualizations.
+
+Actual dashboard integration has not been tested.
+No dataset values were modified during validation.
+
+Validation script: src/validate_dashboard_readiness.py
+
